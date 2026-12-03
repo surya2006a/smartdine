@@ -1,11 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "services": {
-    "backend1": {
+    "backend": {
       "root": "backend1",
       "framework": "express"
     },
-    "frontend1": {
+    "frontend": {
       "root": "frontend1",
       "framework": "vite"
     }
@@ -13,15 +13,15 @@
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": { "service": "backend1" }
+      "destination": { "service": "backend" }
     },
     {
       "source": "/socket.io/(.*)",
-      "destination": { "service": "backend1" }
+      "destination": { "service": "backend" }
     },
     {
       "source": "/(.*)",
-      "destination": { "service": "frontend1" }
+      "destination": { "service": "frontend" }
     }
   ]
 }
