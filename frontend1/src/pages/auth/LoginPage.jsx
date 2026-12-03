@@ -26,12 +26,7 @@ const LoginPage = () => {
       navigate(user.role === "owner" ? "/owner" : from, { replace: true });
     } catch (err) {
       const msg = err.response?.data?.message ?? "Login failed";
-      if (err.response?.status === 403) {
-        toast.error(msg);
-        navigate("/verify-email", { state: { email: form.email } });
-      } else {
-        toast.error(msg);
-      }
+      toast.error(msg);
     } finally {
       setLoading(false);
     }

@@ -55,9 +55,6 @@ const UserManagementPage = () => {
                 <p className="text-xs text-purple-500">💜 {user.loyaltyPoints} pts</p>
                 <p className="text-xs text-gray-400">Joined {formatDate(user.createdAt)}</p>
               </div>
-              <span className={`text-xs px-2 py-0.5 rounded-full font-medium shrink-0 ${user.isVerified ? "bg-green-100 text-green-700" : "bg-yellow-100 text-yellow-700"}`}>
-                {user.isVerified ? "Verified" : "Unverified"}
-              </span>
             </div>
           ))}
         </div>

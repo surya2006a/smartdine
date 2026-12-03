@@ -20,8 +20,6 @@ const {
 const {
     registerUser,
     loginUser,
-    verifyEmail,
-    resendOtp,
     refreshToken,
     logoutUser,
     getProfile,
@@ -34,8 +32,6 @@ const router = express.Router();
 
 // ── Existing routes (unchanged) ───────────────────────────────────────────────
 router.post("/register",              registerLimiter,       registerValidator,       validateRequest, registerUser);
-router.post("/verify-email", verifyEmail);
-router.post("/resend-otp", resendOtp);
 router.post("/login",                 loginLimiter,          loginValidator,          validateRequest, loginUser);
 router.post("/forgot-password",       forgotPasswordLimiter, forgotPasswordValidator, validateRequest, forgotPassword);
 router.post("/reset-password/:token", resetPasswordLimiter,  resetPasswordValidator,  validateRequest, resetPassword);

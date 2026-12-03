@@ -32,8 +32,8 @@ const RegisterPage = () => {
     setLoading(true);
     try {
       await authApi.register(form);
-      toast.success("Account created! Check your email for the OTP.");
-      navigate("/verify-email", { state: { email: form.email } });
+      toast.success("Account created! You can now sign in.");
+      navigate("/login");
     } catch (err) {
       toast.error(err.response?.data?.message ?? "Registration failed");
     } finally {

@@ -2,8 +2,6 @@ import api from "./axiosInstance";
 
 // Response shapes:
 //   register:       { message }
-//   verifyEmail:    { message }
-//   resendOtp:      { message }
 //   login:          { _id, name, email, phone, role, profilePicture, loyaltyPoints, accessToken }
 //   logout:         { message }
 //   forgotPassword: { message }
@@ -16,14 +14,6 @@ export const authApi = {
   register: (data) =>
     api.post("/auth/register", data),
   // { name, email, password, phone }  → { message }
-
-  verifyEmail: (data) =>
-    api.post("/auth/verify-email", data),
-  // { email, otp }  → { message }
-
-  resendOtp: (data) =>
-    api.post("/auth/resend-otp", data),
-  // { email }  → { message }
 
   login: (data) =>
     api.post("/auth/login", data),

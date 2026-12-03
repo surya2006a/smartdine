@@ -13,7 +13,6 @@ const bcrypt   = require("bcryptjs");
 const User     = require("../models/User");
 const { generateAccessToken, generateRefreshToken } = require("../utils/generateToken");
 const sendEmail = require("../utils/sendEmail");
-const generateOtp = () => {return Math.floor(100000 + Math.random() * 900000).toString();};
 
 // ─── Cookie options ───────────────────────────────────────────────────────────
 const REFRESH_COOKIE_OPTIONS = {
@@ -70,25 +69,16 @@ const registerUser = async (req, res) => {
             return res.status(400).json({ message: "User already exists" });
         }
 
-        const otp = generateOtp();
-
         const user = await User.create({
             name,
             email,
             password,
             phone,
-            emailOtp: otp,
-            emailOtpExpire: new Date(Date.now() + 10 * 60 * 1000),
-        });
-
-        await sendEmail({
-            to: user.email,
-            subject: `Verify Your Email ${Date.now()}`,
-            text: `Your verification OTP is: ${otp}\n\nThis OTP expires in 10 minutes.`,
+            isVerified: true,
         });
 
         res.status(201).json({
-            message: "Registration successful. Please verify your email.",
+            message: "Registration successful. You can now sign in.",
         });
 
         
@@ -107,12 +97,6 @@ const loginUser = async (req, res) => {
 
         const match = await user.matchPassword(password);
         if (!match) return res.status(401).json({ message: "Invalid credentials" });
-        if (!user.isVerified) {
-            return res.status(403).json({
-                message: "Please verify your email first",
-            });
-        }
-
         await sendTokenResponse(user, 200, res);
     } catch (error) {
         res.status(500).json({ message: error.message });
@@ -309,103 +293,9 @@ const resetPassword = async (req, res) => {
 };
 
 
-//EMAIL VERIFICATION
-
-const verifyEmail = async (req, res) => {
-    try {
-        const { email, otp } = req.body;
-
-        const user = await User.findOne({ email });
-
-        if (!user) {
-            return res.status(404).json({
-                message: "User not found",
-            });
-        }
-
-        if (
-            !user.emailOtp ||
-            user.emailOtp !== otp
-        ) {
-            return res.status(400).json({
-                message: "Invalid OTP",
-            });
-        }
-
-        if (user.emailOtpExpire < new Date()) {
-            return res.status(400).json({
-                message: "OTP has expired",
-            });
-        }
-
-        user.isVerified = true;
-        user.emailOtp = null;
-        user.emailOtpExpire = null;
-
-        await user.save({ validateModifiedOnly: true });
-
-        res.status(200).json({
-            message: "Email verified successfully",
-        });
-    } catch (error) {
-        res.status(500).json({
-            message: error.message,
-        });
-    }
-};
-
-
-//VERIFICATION OTP
-
-const resendOtp = async (req, res) => {
-    try {
-        const { email } = req.body;
-
-        const user = await User.findOne({ email });
-
-        if (!user) {
-            return res.status(404).json({
-                message: "User not found",
-            });
-        }
-
-        if (user.isVerified) {
-            return res.status(400).json({
-                message: "Email already verified",
-            });
-        }
-
-        const otp = generateOtp();
-
-        user.emailOtp = otp;
-        user.emailOtpExpire = new Date(
-            Date.now() + 10 * 60 * 1000
-        );
-
-        await user.save({ validateModifiedOnly: true });
-
-        await sendEmail({
-            to: user.email,
-            subject: "Verify Your Email",
-            text: `Your verification OTP is: ${otp}\n\nThis OTP expires in 10 minutes.`,
-        });
-
-        res.status(200).json({
-            message: "OTP sent successfully",
-        });
-    } catch (error) {
-        res.status(500).json({
-            message: error.message,
-        });
-    }
-};
-
-
 module.exports = {
     registerUser,
     loginUser,
-    verifyEmail,
-    resendOtp,
     refreshToken,
     logoutUser,
     getProfile,
