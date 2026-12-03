@@ -1,0 +1,97 @@
+/* ============================================================
+   AuthAnimations.css
+   Place at: src/components/auth/AuthAnimations.css
+   ============================================================ */
+
+/* ── Floating food items ── */
+@keyframes floatA {
+  0%   { transform: translate3d(0, 0px, 0) rotate(0deg); }
+  33%  { transform: translate3d(0, -18px, 0) rotate(4deg); }
+  66%  { transform: translate3d(0, -8px, 0) rotate(-3deg); }
+  100% { transform: translate3d(0, 0px, 0) rotate(0deg); }
+}
+@keyframes floatB {
+  0%   { transform: translate3d(0, 0px, 0) rotate(0deg); }
+  40%  { transform: translate3d(0, -22px, 0) rotate(-6deg); }
+  70%  { transform: translate3d(0, -5px, 0) rotate(2deg); }
+  100% { transform: translate3d(0, 0px, 0) rotate(0deg); }
+}
+@keyframes floatC {
+  0%   { transform: translate3d(0, 0px, 0) rotate(0deg) scale(1); }
+  50%  { transform: translate3d(0, -14px, 0) rotate(8deg) scale(1.03); }
+  100% { transform: translate3d(0, 0px, 0) rotate(0deg) scale(1); }
+}
+@keyframes floatD {
+  0%   { transform: translate3d(0, 0px, 0) rotate(0deg); }
+  30%  { transform: translate3d(0, -10px, 0) rotate(-4deg); }
+  60%  { transform: translate3d(0, -20px, 0) rotate(3deg); }
+  100% { transform: translate3d(0, 0px, 0) rotate(0deg); }
+}
+@keyframes floatLeaf {
+  0%   { transform: translate3d(0px, 0px, 0) rotate(0deg); }
+  25%  { transform: translate3d(6px, -12px, 0) rotate(15deg); }
+  50%  { transform: translate3d(-4px, -6px, 0) rotate(-8deg); }
+  75%  { transform: translate3d(3px, -16px, 0) rotate(10deg); }
+  100% { transform: translate3d(0px, 0px, 0) rotate(0deg); }
+}
+
+/* ── Glow blobs ── */
+@keyframes blobPulse {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.55; }
+  33%       { transform: translate3d(20px, -15px, 0) scale(1.12); opacity: 0.7; }
+  66%       { transform: translate3d(-10px, 18px, 0) scale(0.92); opacity: 0.45; }
+}
+@keyframes blobPulse2 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.45; }
+  40%       { transform: translate3d(-25px, 12px, 0) scale(1.18); opacity: 0.65; }
+  75%       { transform: translate3d(15px, -20px, 0) scale(0.88); opacity: 0.38; }
+}
+@keyframes blobPulse3 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.4; }
+  50%       { transform: translate3d(10px, 10px, 0) scale(1.1); opacity: 0.6; }
+}
+
+/* ── Glass bubbles ── */
+@keyframes bubbleRise {
+  0%   { transform: translate3d(0, 0px, 0) scale(1); opacity: 0.6; }
+  50%  { transform: translate3d(0, -28px, 0) scale(1.05); opacity: 0.8; }
+  100% { transform: translate3d(0, 0px, 0) scale(1); opacity: 0.6; }
+}
+@keyframes bubbleRise2 {
+  0%   { transform: translate3d(0, 0px, 0) scale(1); opacity: 0.4; }
+  60%  { transform: translate3d(0, -20px, 0) scale(0.97); opacity: 0.65; }
+  100% { transform: translate3d(0, 0px, 0) scale(1); opacity: 0.4; }
+}
+
+/* ── Sparkles ── */
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale3d(0.5, 0.5, 1); }
+  50%       { opacity: 1; transform: scale3d(1, 1, 1); }
+}
+
+/* ── Delivery route dash ── */
+@keyframes dashFlow  { to { stroke-dashoffset: -400; } }
+@keyframes dashFlow2 { to { stroke-dashoffset: -600; } }
+
+/* ── Card entrance ── */
+@keyframes fadeIn  { from { opacity: 0 } to { opacity: 1 } }
+@keyframes slideUp {
+  from { opacity: 0; transform: translate3d(0, 14px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* ── Reduced motion: disable all decorative animations ── */
+@media (prefers-reduced-motion: reduce) {
+  .auth-food-item,
+  .auth-blob,
+  .auth-bubble,
+  .auth-sparkle,
+  .auth-route-path,
+  .auth-scooter-group {
+    animation: none !important;
+    transition: none !important;
+  }
+  .auth-scooter-group {
+    display: none !important;
+  }
+}
