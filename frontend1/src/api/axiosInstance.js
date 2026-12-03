@@ -1,17 +1,16 @@
 import axios from "axios";
 import { dispatchTokenRefreshed } from "../utils/tokenEvents";
-console.log("API URL:", import.meta.env.VITE_API_BASE_URL);
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "/api";
 
 const api = axios.create({
   
-  baseURL:         import.meta.env.VITE_API_BASE_URL, // http://localhost:5001/api
+  baseURL:         API_BASE_URL,
   withCredentials: true,  // sends httpOnly refreshToken cookie automatically
   timeout:         10_000,
 });
 
 // ── Request: attach access token ──────────────────────────────────────────────
 api.interceptors.request.use((config) => {
-  console.log(import.meta.env.VITE_API_BASE_URL);
   const token = localStorage.getItem("accessToken");
   if (token) config.headers.Authorization = `Bearer ${token}`;
   return config;

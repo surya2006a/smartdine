@@ -7,7 +7,7 @@ export const getSocketUrl = () => {
         return window.location.origin;
     }
 
-    const apiUrl = import.meta.env.VITE_API_BASE_URL || "";
+    const apiUrl = import.meta.env.VITE_API_BASE_URL || "/api";
     if (apiUrl.endsWith("/api")) {
         return apiUrl.slice(0, -4);
     }
